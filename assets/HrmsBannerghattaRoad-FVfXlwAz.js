@@ -1,0 +1,1 @@
+import{j as a}from"./react-whEkA3cL.js";import{H as r}from"./HrmsLocation-D0bKRFGQ.js";import"./gsap-CHcZyhIi.js";import"./index-fqkXewtI.js";function s(){return a.jsx(r,{area:"Bannerghatta Road"})}export{s as default};
