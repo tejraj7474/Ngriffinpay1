@@ -263,8 +263,16 @@ img {
 .hero-bg {
   position: absolute;
   inset: 0;
+  background-image: url("/images/mountain-bg1.webp");
   background-size: cover;
   background-position: center bottom;
+}
+
+/* phones only see the middle of the picture: load a 600px-wide crop instead of the full 1920px image */
+@media (max-width: 600px) {
+  .hero-bg {
+    background-image: url("/images/mountain-bg1-m.webp");
+  }
 }
 
 .hero-tint {
@@ -561,6 +569,7 @@ img {
 
 .hrv-phones img {
   width: 60%;
+  height: auto;
   display: block;
   position: relative;
   left: 29px;

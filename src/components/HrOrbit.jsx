@@ -293,7 +293,7 @@ export default function HrOrbit() {
 
           <div className="ho-core" ref={coreRef}>
             <div className="ho-disc">
-              <img loading="lazy" src={logo} alt="NGriffinPay " />
+              <img loading="lazy" src={logo} width="508" height="600" alt="NGriffinPay " />
             </div>
           </div>
 

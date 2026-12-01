@@ -54,13 +54,9 @@ export default function Hero() {
   return (
     <div className="hero-pin" ref={wrap}>
     <section className="hero" ref={root}>
-      <div
-        className="hero-bg"
-        style={{
-          backgroundImage: `url(${I("mountain-bg1.webp")})`,
-          height: "800px",
-        }}
-      />
+      {/* Background image is set in styles.css (.hero-bg) so phones get a smaller crop
+          and the static first-paint copy in index.html uses the same image. */}
+      <div className="hero-bg" style={{ height: "800px" }} />
       <div className="hero-tint" />
       <Hero3D />
 
@@ -87,8 +83,11 @@ export default function Hero() {
       <img
         className="ppl"
         src={I("people-foreground.webp")}
+        srcSet={`${I("people-foreground-800.webp")} 800w, ${I("people-foreground-1200.webp")} 1200w, ${I("people-foreground.webp")} 1600w`}
+        sizes="100vw"
+        width="1600"
+        height="930"
         alt="Smiling HR team"
-        fetchpriority="high"
         decoding="async"
       />
     </section>

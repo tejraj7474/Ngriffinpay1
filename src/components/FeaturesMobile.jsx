@@ -66,6 +66,8 @@ const AppHead = ({ at }) => (
       <img loading="lazy"
         className="fm-logo"
         src={I("ngriffinpay-mark.png")}
+        width="126"
+        height="155"
         alt="NGriffinPay "
       />
       <b>NGriffinPay </b>
@@ -634,7 +636,7 @@ const DeskShell = ({ active, overlay, children }) => (
     <div className="fd-body">
       <aside className="fd-side">
         <div className="fd-brand">
-          <img loading="lazy" src={I("ngriffinpay-mark.png")} alt="NGriffinPay " />
+          <img loading="lazy" src={I("ngriffinpay-mark.png")} width="126" height="155" alt="NGriffinPay " />
           <b>NGriffinPay </b>
         </div>
         <ul>

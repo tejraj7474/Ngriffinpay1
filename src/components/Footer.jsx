@@ -124,13 +124,19 @@ export default function Footer({ footRef }) {
                 <li className="ft-stores">
                   <a href="#playstore" aria-label="Get it on Google Play">
                     <img
-                      src={I("google-play.png")}
+                      src={I("google-play-190.webp")}
+                      width="95"
+                      height="28"
+                      loading="lazy"
                       alt="Get it on Google Play"
                     />
                   </a>
                   <a href="#appstore" aria-label="Download on the App Store">
                     <img
-                      src={I("app-store.png")}
+                      src={I("app-store-190.webp")}
+                      width="95"
+                      height="28"
+                      loading="lazy"
                       alt="Download on the App Store"
                     />
                   </a>
@@ -142,7 +148,16 @@ export default function Footer({ footRef }) {
 
         {/* logo + address + socials */}
         <div className="ft-mid">
-          <img className="ft-logo" src={I("logo.png")} alt="NGriffinPay " />
+          <img
+            className="ft-logo"
+            src={I("logo-280.png")}
+            srcSet={`${I("logo-180.png")} 180w, ${I("logo-280.png")} 280w`}
+            sizes="140px"
+            width="140"
+            height="140"
+            loading="lazy"
+            alt="NGriffinPay "
+          />
 
           <div className="ft-contact">
             <p className="ft-addr">

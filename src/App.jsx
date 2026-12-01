@@ -93,7 +93,7 @@ function Home() {
       <Hero />
       <FeaturesMobile />
       <Services />
-      <PartnerBurst logo="/images/logo.png" headerOffset={0} />
+      <PartnerBurst logo="/images/logo-380.png" headerOffset={0} />
       <div className="gpx-next">
         <Workflow />
       </div>
@@ -115,8 +115,15 @@ export default function App() {
     return () => window.removeEventListener("load", refresh);
   }, []);
 
-  // On page change: go to top and recalculate GSAP scroll positions
+  // On page change: go to top and recalculate GSAP scroll positions.
+  // Skipped on the very first load (the window "load" refresh above already covers it),
+  // which saves one full-page layout recalculation while the page is still loading.
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return undefined;
+    }
     window.scrollTo(0, 0);
     const t = setTimeout(() => ScrollTrigger.refresh(), 100);
     return () => clearTimeout(t);

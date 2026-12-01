@@ -30,18 +30,26 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" />
   </noscript>
 
-  <!-- Homepage only: start downloading the hero images before React renders -->
+  <!-- Homepage only: start downloading the hero images before any JavaScript runs.
+       Phones get the 600px background crop and the 800px people image. -->
   <script>
     if (location.pathname === "/") {
       [
-        ["/images/people-foreground.webp", "high"],
-        ["/images/mountain-bg1.webp", "high"],
+        { href: "/images/mountain-bg1-m.webp", media: "(max-width: 600px)", fp: "high" },
+        { href: "/images/mountain-bg1.webp", media: "(min-width: 601px)", fp: "high" },
+        {
+          href: "/images/people-foreground.webp",
+          srcset: "/images/people-foreground-800.webp 800w, /images/people-foreground-1200.webp 1200w, /images/people-foreground.webp 1600w",
+          sizes: "100vw",
+        },
       ].forEach(function (x) {
         var l = document.createElement("link");
         l.rel = "preload";
         l.as = "image";
-        l.href = x[0];
-        l.setAttribute("fetchpriority", x[1]);
+        l.href = x.href;
+        if (x.media) l.media = x.media;
+        if (x.srcset) { l.setAttribute("imagesrcset", x.srcset); l.setAttribute("imagesizes", x.sizes); }
+        if (x.fp) l.setAttribute("fetchpriority", x.fp);
         document.head.appendChild(l);
       });
     }
@@ -53,7 +61,42 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <!-- First paint without waiting for JavaScript: a static copy of the header + hero.
+       React replaces it with the real (identical-looking) page as soon as it loads.
+       Keep this in sync with Header.jsx / Hero.jsx if the hero text or logo changes. -->
+  <div id="root"><div id="ngp-shell">
+    <header class="hdr">
+      <a class="logo" href="/">
+        <img class="logo-d" src="/images/logo-180.png"
+          srcset="/images/logo-180.png 180w, /images/logo-280.png 280w" sizes="90px"
+          width="90" height="90" alt="NGriffin Pay" />
+        <img class="logo-m" src="/images/logo-180.png"
+          srcset="/images/logo-180.png 180w, /images/logo-280.png 280w" sizes="54px"
+          width="52" height="52" alt="NGriffin Pay" />
+      </a>
+      <button class="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </header>
+    <main class="main">
+      <div class="hero-pin">
+        <section class="hero">
+          <div class="hero-bg" style="height: 800px"></div>
+          <div class="hero-tint"></div>
+          <div class="hero-content">
+            <p>NGriffinPay – AI-Powered HRMS That Automates Workflows, Predicts Insights, Simplifies Payroll, and Transforms the Future of Workforce Management.</p>
+            <div class="hero-btns"><a class="btn p" href="/contact-us">Get a free trial</a></div>
+          </div>
+          <img class="ppl" src="/images/people-foreground.webp"
+            srcset="/images/people-foreground-800.webp 800w, /images/people-foreground-1200.webp 1200w, /images/people-foreground.webp 1600w"
+            sizes="100vw" width="1600" height="930" alt="Smiling HR team" decoding="async"
+            style="transform: translate(0px, 220px)" />
+        </section>
+      </div>
+    </main>
+  </div></div>
+  <script>
+    // the static copy is only for the homepage
+    if (location.pathname !== "/") document.getElementById("ngp-shell").remove();
+  </script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

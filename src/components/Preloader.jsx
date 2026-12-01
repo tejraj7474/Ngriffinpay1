@@ -21,6 +21,9 @@ const MIN_TIME = 600; // ms — always show at least this long so the animation 
 const MAX_TIME = 2500; // ms — never block the site longer than this, even on slow networks
 const EXIT_TIME = 750; // ms — must match the exit transition in Preloader.css
 const ONCE_PER_SESSION = true; // true = show only on the first visit in a browser tab
+// PageSpeed: the preloader covers the page for ~1.5 s, which Google counts against
+// Speed Index and LCP. Set to true to bring it back (scores will drop).
+const ENABLED = false;
 
 const STATUS = [
   "Preparing payroll…",
@@ -34,6 +37,7 @@ const C = 2 * Math.PI * R;
 
 export default function Preloader() {
   const [show, setShow] = useState(() => {
+    if (!ENABLED) return false;
     if (!ONCE_PER_SESSION) return true;
     try {
       return !sessionStorage.getItem("ngp-preloaded");

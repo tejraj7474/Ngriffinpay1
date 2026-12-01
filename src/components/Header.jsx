@@ -4,7 +4,7 @@ import DemoModal from "./DemoModal";
 import "./Header.css";
 
 // Coloured logo used on the white mobile header (change the file name if yours differs)
-const MOBILE_LOGO = "logo.png";
+const MOBILE_LOGO = "logo-180.png";
 
 // Product menu items [label, link]
 const PRODUCTS = [
@@ -123,9 +123,25 @@ export default function Header() {
     <header className="hdr">
       <a className="logo" href="/" onClick={closeAll}>
         {/* desktop logo */}
-        <img className="logo-d" src={I("logo.png")} alt="NGriffin Pay" />
+        <img
+          className="logo-d"
+          src={I("logo-180.png")}
+          srcSet={`${I("logo-180.png")} 180w, ${I("logo-280.png")} 280w`}
+          sizes="90px"
+          width="90"
+          height="90"
+          alt="NGriffin Pay"
+        />
         {/* mobile logo (coloured, shown on the white mobile header) */}
-        <img className="logo-m" src={I(MOBILE_LOGO)} alt="NGriffin Pay" />
+        <img
+          className="logo-m"
+          src={I(MOBILE_LOGO)}
+          srcSet={`${I("logo-180.png")} 180w, ${I("logo-280.png")} 280w`}
+          sizes="54px"
+          width="52"
+          height="52"
+          alt="NGriffin Pay"
+        />
       </a>
 
       <button

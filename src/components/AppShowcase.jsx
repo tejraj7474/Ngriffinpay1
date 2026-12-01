@@ -684,7 +684,7 @@ export default function AppShowcase() {
 
                 {/* splash with logo */}
                 <div className="ngp-splash">
-                  <img loading="lazy" src={logo} alt="NGriffinPay " />
+                  <img loading="lazy" src={logo} width="508" height="600" alt="NGriffinPay " />
                 </div>
               </div>
             </div>
