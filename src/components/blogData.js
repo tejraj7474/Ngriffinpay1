@@ -6222,7 +6222,7 @@ export const BLOG_POSTS = [
   {
     slug: "employee-grievance-management-india-hr-compliance-2026",
     title: "Employee Grievance Management in India: A Practical HR and Compliance Guide for 2026",
-    date: "2026-12-03",
+    date: "2026-12-02",
     category: "Compliance",
     author: "NGriffinPay Team",
     image: I("employee-grievance-management-india-hr-compliance-2026.jpg"),
